@@ -1,0 +1,54 @@
+{
+  "bundle": "1.2.0-rc1",
+  "state": "candidate-not-production",
+  "evidence": [
+    {
+      "check": "integracion-del-payload",
+      "platform": "Ubuntu 24.04 WSL, Python 3.12.3",
+      "passed": 71,
+      "skipped": 0,
+      "scope": "CLI, contratos de formato, restauraciones ficticias, permisos, locks e instalador auxiliar"
+    },
+    {
+      "check": "instalacion-y-wrappers",
+      "platform": "Ubuntu WSL, espacio de montaje privado",
+      "result": "passed",
+      "scope": "ZIP temporal, instalación nueva, cancelación, actualización, rechazo de sobrescritura, modos, catálogos y fases públicas con argumentos capturados"
+    },
+    {
+      "check": "contrato-de-composicion",
+      "platform": "Windows, Python 3.14.3",
+      "passed": 3,
+      "skipped": 0
+    },
+    {
+      "check": "shellcheck-publico",
+      "version": "0.9.0",
+      "passed": 56,
+      "skipped": 0
+    }
+  ],
+  "historical_or_independent_evidence": {
+    "backup-cuentas-3.2.0": {
+      "passed": 17,
+      "skipped": 1
+    },
+    "backup-buzones-2.5.4-contract": {
+      "passed": 4,
+      "skipped": 0
+    },
+    "restore-cuentas-2.0.10": {
+      "passed": 141,
+      "skipped": 0
+    },
+    "restore-mensajes-1.8.0-rc2": {
+      "passed": 111,
+      "skipped": 0
+    }
+  },
+  "pending": [
+    "Ejecución nativa integrada con Python 3.8 y 3.10 en los Linux de destino.",
+    "Restauración real Zimbra por build exacto, GPG operativo, RPO/RTO y checkpoint.",
+    "Restauración de configuración global 1.0.13 continúa NO PROBADA."
+  ]
+}

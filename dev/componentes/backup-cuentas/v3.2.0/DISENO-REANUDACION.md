@@ -1,0 +1,13 @@
+# Reanudación del respaldo lógico v3.2.0
+
+Como usuario zimbra, repetir las opciones originales de rutas, alcance, protección y perfil y agregar `--resume ID`. Se permiten ajustes de concurrencia, timeout y capacidad. `--resume ID --dry-run` usa el bloqueo existente y consulta el origen sin escribir estado.
+
+Flujo: validar destino y bloqueo, fijar contrato e inventario nombre/UUID, capturar configuración, exportar cuentas, verificar hashes, regenerar metadatos y publicar. La captura lógica cubre un intervalo UTC y puede combinar intentos. El inventario es una lista cerrada; cualquier cambio de nombres o UUID detiene la reanudación. El área privada de trabajo pertenece a zimbra, modo 0700. El proceso verifica rutas canónicas, tipos de archivo y SHA-256. Estos hashes detectan daños accidentales dentro de raíces administradas de confianza. No autentican evidencia frente a quien controla esas raíces.
+
+Cada cuenta se valida con un catálogo de cinco archivos y una marca de tiempo de captura. La configuración compartida y del sistema se verifica como una unidad. Se repite una unidad incompleta o con daños. Si se solicitaron hashes de contraseña, se vuelven a consultar por UUID, con la política original y sin reutilizar restos sensibles. Los parciales se conservan para diagnóstico. Administrar la retención en un procedimiento separado.
+
+La publicación usa partes en el filesystem de destino y conserva un registro del checksum antes de mover los artefactos. Una pareja completa y válida se reconoce en reintentos. Una colisión no atribuible al intento exige conciliación manual. Un fallo conserva el ID y devuelve código distinto de cero. Las señales INT y TERM usan 130 y 143. Para revertir el cambio de programa, usar v3.1.2 e iniciar una corrida nueva con otro ID. Conservar el parcial v3.2.0 si se requiere continuar con esa versión.
+
+La recuperación de un proceso terminado abruptamente supone un filesystem íntegro y un bloqueo compartido por todos los operadores de esas raíces. Usar almacenamiento cifrado y controlado para trabajo y datos. Los SHA-256 adjuntos sirven para verificar integridad estructural. La firma y custodia externa del catálogo corresponden al flujo de entrega. Estimar espacio para parciales, TAR, GPG y margen operativo. Medir RPO/RTO y probar restauración aislada antes de habilitar la versión en producción.
+
+Referencia primaria para `zmprov` y los identificadores aceptados por sus consultas, consultada el 2026-11-05. [Zimbra Tech Center](https://wiki.zimbra.com/index.php?title=Zmprov). Verificar salida y comportamiento en el build y patch exactos de OSE 8.8.x o 10.1.x sobre Ubuntu.

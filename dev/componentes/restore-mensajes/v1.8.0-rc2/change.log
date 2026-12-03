@@ -1,0 +1,243 @@
+# Historial de cambios — Restauración de mensajes
+
+Este archivo resume las funciones y ajustes de cada release del restaurador de
+mensajes. Las etiquetas `v1.x` identifican versiones del programa; las
+versiones `2.0.0`, `2.2.0-rc1` y `2.2.1-rc1` se refieren a formatos/herramientas
+que generan los backups fuente.
+
+## v1.8.0-rc2 — Integración de la operación y la ayuda
+
+- Conserva los controles tempranos, mediciones compactas y revalidación por evidencia de 1.7.7-rc1.
+- Incorpora la ayuda de status y resume, la inicialización por descriptor, el ejemplo de diagnóstico y las plantillas de correo completo y por días del primer candidato 1.8.0.
+- Amplía la lectura del mismo esquema a planes de 1.8.0-rc1 con su SHA-256. Ver COMPATIBILIDAD.md y VALIDACION-1.8.0-RC2.md.
+
+## v1.8.0-rc1 — Primer incremento de ayuda y documentación
+
+- Ayuda de status y resume, manual y scripts por fase con ejemplos de descriptor y diagnóstico de reintento.
+
+## v1.7.7-rc1 — Reutilización de la evidencia del plan
+
+- `precheck`, `restore`, `resume` y `verify` revalidan metadatos y digests declarados sin releer todos los artefactos.
+- Cada unidad contrasta su SHA-256 con el aprobado al prepararse para importar. El precheck inicial prueba la preparación del respaldo cifrado y conserva la comprobación legada explícita.
+- Lee planes y prechecks de 1.7.6-rc1 con sus hashes originales. Ensayo operativo en Ubuntu/Zimbra pendiente. Ver VALIDACION-1.7.7.md.
+
+## v1.7.6-rc1 — Capacidad de dominios grandes
+
+- Mide en streaming con contadores por cuenta y tamaño de bloque. Retira los topes de 8 y 16 MiB del plan, dos millones de archivos y 4 TiB lógicos del medidor.
+- Conserva el recálculo por unidad pendiente, el margen, los inodos y las reservas temporales. Detecta los tamaños de bloque no incluidos en el plan y conserva la lectura íntegra de planes anteriores.
+- Entrega independiente con documentación y evidencia de pruebas de escalabilidad. Validación operativa en Ubuntu/Zimbra pendiente. Ver VALIDACION-1.7.6.md.
+
+## v1.7.5-rc1 — Validaciones iniciales de planificación
+
+- Comprueba configuración, alcance, selección, compatibilidad y política de laboratorio antes de recorrer los artefactos.
+- Conserva la verificación estricta y revalida el destino y la fila de matriz al finalizar esa lectura.
+- Incluye la matriz del bundle 1.1.0-rc2 como alternativa explícita de laboratorio, manteniendo la matriz predeterminada.
+- Empaquetado independiente con pruebas de rechazo temprano, cambio de destino y emisión de un plan válido. Validación operativa en Ubuntu/Zimbra pendiente. Ver VALIDACION-1.7.5.md.
+
+## v1.0.0-rc1 — Primer release candidato
+
+- Empaqueta la interfaz `restaurar_mensajes_dominio.py`, el motor
+  `zimbra_mailbox_restore.py`, la matriz de compatibilidad y las guías de uso y
+  estrategia.
+- Admite selección por dominio sobre backups lógicos de mensajes con formato
+  `account-bundle-v1` de BackupCuentasZimbra 2.2.0-rc1 y 2.2.1-rc1.
+- Valida la identidad del backup, manifest, `RUN_CONFIG.tsv`, inventario,
+  checksums, estructura de los bundles y perfil detectado del destino.
+- Separa inspección, selección, creación del plan, prechecks, confirmación
+  ligada al SHA-256 del plan, importación, verificación y generación de
+  reportes/journal.
+- Importa mensajes a cuentas existentes mediante `resolve=skip`; no crea
+  cuentas ni borra deliberadamente mensajes del destino.
+- La distribución informa que el restaurador base ya había funcionado. Esto no
+  certifica compatibilidad adicional ni constituye validación de producción.
+
+## v1.1.0-rc1 — Migración experimental y selección de cuentas
+
+- Añade un perfil de laboratorio para migrar desde Zimbra 8.8.15 P46 / Ubuntu
+  20.04 / FOSS hacia Zimbra 10.1.20 GA4876 / Ubuntu 24.04 / FOSS, en nodo único
+  con rol mailbox.
+- Añade `--accounts-file` para limitar la restauración a direcciones de correo
+  explícitas en un archivo UTF-8; registra el hash de la lista en el plan y
+  valida el dominio y las cuentas seleccionadas.
+- Exige habilitar la migración con `--experimental-migration-lab`. La
+  compatibilidad entre versiones mayores permanece experimental, sin
+  validación integral registrada y no autorizada para producción.
+- Mantiene intacto el release `v1.0.0-rc1`.
+
+## v1.2.0-rc1 — Compatibilidad con backups fuente 2.0.0
+
+- Extiende la lectura a BackupCuentasZimbra 2.0.0, además de los formatos
+  `account-bundle-v1` de 2.2.0-rc1 y 2.2.1-rc1.
+- Adapta el formato legacy: manifest schema 2, `RUN_CONFIG.tsv` sin los campos
+  de formato que incorporaron las versiones posteriores, inventario con IDs,
+  estados por cuenta, marcador `.ok` `verified-structurally`, TGZ REST directo
+  `mensajes.tgz` y sidecar `.sha256`.
+- Reconoce backups parciales y permite seleccionar solo cuentas con estado
+  `ok`, marcador estructural y artefacto verificable; no permite importar
+  cuentas pendientes.
+- Conserva la lista `--accounts-file` y habilita el perfil experimental
+  específico de origen 8.8.15 P46 a destino 10.1.20 GA4876 FOSS.
+- Incorpora `--trust-prevalidated-backup` para evitar releer todo el catálogo
+  tras una validación previa; mantiene la comprobación de integridad de las
+  cuentas seleccionadas antes y durante la copia de sus artefactos.
+- Mantiene la condición de laboratorio y la necesidad de checkpoint y
+  conciliación. La importación lógica no tiene rollback selectivo automático.
+
+## v1.2.1-rc1 — Ajuste de integridad para backup 2.0.0
+
+- Permite que el formato exacto 2.0.0 no incluya el catálogo global
+  `SHA256SUMS`, usando los sidecars SHA-256 individuales de los TGZ. Si el
+  catálogo existe, valida su estructura y la correspondencia entre el catálogo
+  y los sidecars. Los formatos 2.2.x siguen requiriendo `SHA256SUMS`.
+- En modo estricto, recalcula los hashes de todas las cuentas exitosas de un
+  backup 2.0.0 sin catálogo global. Extiende `--trust-prevalidated-backup` a
+  este caso: evita leer todos los TGZ y verifica los de las cuentas seleccionadas
+  durante el precheck y al copiarlos al temporal privado.
+- Añade al plan la comparación del hash de `RUN_CONFIG.tsv` y registra si el
+  catálogo global existe, para detectar cambios de metadatos entre la
+  planificación y la ejecución.
+- Mantiene la limitación de autenticidad: los hashes y sidecars sin firma no
+  demuestran quién produjo el backup. La aceptación de backup sin firma y la
+  migración cruzada siguen siendo excepciones explícitas de laboratorio.
+
+## Límites vigentes de la línea RC
+
+- El perfil 8.8.15 P46 → 10.1.20 GA4876 FOSS es experimental y requiere
+  `--experimental-migration-lab`; no asumir compatibilidad con otros builds,
+  topologías o roles.
+- La restauración cubre mensajes. No restaura contactos, calendarios, tareas,
+  firmas, filtros, etiquetas ni otros componentes.
+- `resolve=skip` es aditivo; no equivale a sincronización exacta y no garantiza
+  ausencia de duplicados.
+- No se declara validación integral de restore para la migración entre
+  versiones mayores ni se ofrece rollback lógico automático de mensajes.
+
+
+## v1.3.0-rc1 — Reconstrucción desde artefactos conservados
+
+- Incorpora lectura de backups 2.3.0-rc1 y perfiles de origen P45/P47 y GA3869 P45 junto al perfil P46.
+- Evidencia histórica: carpeta versionada 1.3.0 y matriz distribuida. No hay una entrada anterior de change.log para esta versión; no se atribuye validación operativa adicional.
+
+## v1.4.0-rc1 — Reconstrucción desde artefactos conservados
+
+- Admite tool_version 2.4.0-rc1 y selección de archivo con varios dominios; adapta consulta destino por dominio.
+- Evidencia: README, motor y tests/restore/test_restore_v1_4_selection.py conservados. No existe change.log propio en la copia 1.4.0. Componentes distintos de mensajes siguen bloqueados.
+
+## v1.5.0-rc1 — 2026-10-21 — Candidata no activada
+
+Implementado:
+- Nueva fuente versionada en scripts/restore/mensajes; originales e históricos intactos.
+- Admisión explícita de versiones registradas 2.5.0/1/2/3-rc1 sin alterar manifest ni deducir el motor de reanudación.
+- Contrato 2.5.x completo: schema 3, manifest/config coherentes, RUN_STATE complete, conteos enteros, cero pendientes y todas las cuentas completas. Se conservan hashes, sidecars, bundles y corte temporal. Se rechaza bypass de integridad para 2.5.x.
+- Reejecución del mismo plan/journal omite unidades restored/verified; running/failed exigen conciliación en lugar de repetir importación con resultado incierto.
+- Asistente limitado a seis cuentas, parada predeterminada al primer error. El motor mantiene límite configurable por plan. Sin cambio del formato del backup, plan ni journal; planes anteriores no se aceptan como planes de esta versión.
+- Guía corregida para lista multidominio, variables de sesión sin secretos, fases, parámetros, salidas, códigos y rollback externo.
+
+Probado localmente: ver docs/VALIDACION.md para comando, conteo, fecha, entorno, alcance y limitaciones. No se atribuye a esta versión el resultado observado del respaldo real de N cuentas.
+
+Pendiente: laboratorio Ubuntu/Zimbra del destino real, P1–P6, recuperación desde checkpoint, conciliación de mensajes/carpetas/adjuntos, capacidad/inodos, GPG y perfiles/builds exactos. Sin adaptadores para contactos, calendarios, tareas, etiquetas, firmas o filtros. No producción ni restauración integral.
+
+
+## v1.6.0-rc1 — 2026-10-21 — Mapeo de cuentas, candidata no activada
+
+Implementado:
+- Parámetro --account-map-file en motor y asistente; UTF-8, dos columnas origen/destino, cabecera opcional, espacios/TAB, comentarios, blancos, LF/CRLF y BOM opcional.
+- Selección por origen conservando bundle, ID y hash; target_account explícito en plan. Precheck, importación y verify usan destino; journal y reconcile registran ambas identidades. resultados.tsv añade cuenta_destino manteniendo cuenta como origen.
+- Rechaza selección ambigua, orígenes/destinos repetidos, cuentas inválidas o fuera del respaldo; no permite colapsar varios orígenes en un destino. Asistente aborta si falta cualquier destino y prohíbe bypass de existencia con mapeo.
+- Hash de los bytes leídos del mapa y parejas ligadas al hash del plan; editar TXT no cambia planes emitidos. Planes previos requieren regeneración bajo esta versión. Formato del respaldo y matriz de plataformas sin cambios; contrato de plan amplía cuentas y reportes añaden identidades.
+- Matriz del paquete se busca antes que otra matriz externa; --compatibility sigue permitiendo selección explícita.
+- Guia y ejemplo ficticio, diseño en docs/restore. Fuente nueva; 1.5.0 y script manual intactos.
+
+Probado localmente: pruebas sintéticas y regresión descritas en docs/VALIDACION.md. Implementación no ejecutada en servidor. Pendiente ensayo de extremo a extremo entre identidades distintas, builds exactos, checkpoint, duplicados, carga, GPG y conciliación. No se declara fidelidad integral ni producción.
+
+
+### 2026-10-21 — Copia parcial estricta para cuentas mapeadas
+
+- Añade --mapped-only a inspect, plan y asistente junto con --account-map-file, sin cambiar el número de versión a petición del usuario y conservando la versión instalada en laboratorio. No modifica los archivos del backup.
+- Verifica metadatos globales originales y sus hashes; catálogo completo se analiza pero solo se exigen/leen archivos seleccionados y globales obligatorios. Bundle, sidecar y estados seleccionados son obligatorios. Si estados/sidecars están catalogados también se verifica su hash.
+- Nuevo alcance limitado a backups 2.5.0–2.5.3 declarados completos; no admite bypass ni selectores alternativos. Las cuentas ajenas quedan not-verified y no son requeridas, aun si sus entradas permanecen en SHA256SUMS.
+- Plan conserva validation_coverage, inspected_source_accounts y unverified_account_count. Precheck, restore y verify reinspeccionan exactamente esa selección sin releer el TXT. Reconcile y evidencia conservan cobertura. La inspección parcial no equivale a validar físicamente todo el conjunto.
+- Guía de archivos mínimos y comandos actualizada. Pruebas específicas y límites en docs/VALIDACION.md. Sin restauración real, instalación en servidor ni ampliación de perfiles. Rollback de datos sigue siendo checkpoint externo.
+
+
+# Historial — 1.6.1
+
+Base: 1.6.0-rc1, conservada íntegra en commit bundle1.0-rc1.
+
+1.6.1: identificación profesional, metadatos de versión y listas de admisión compatibles del bundle; sin alterar schemas ni perfiles. Las limitaciones operativas originales permanecen. Pruebas de contratos descritas en docs/CONTRATOS.md.
+
+2026-10-21: ayuda de operador en entradas del bundle; utilidad administrativa szt-permisos (auditoría por defecto). Sin cambios al contrato de respaldos. Aplicación POSIX pendiente de laboratorio.
+
+
+## 1.7.0-rc1 — 2026-10-30 — Operación persistente, resume y capacidad
+
+- Nueva carpeta autocontenida; 1.6.1 y composición rc3 intactas.
+- init con descriptor JSON privado, rutas persistentes, plan inmutable y reportes
+  únicos. Se conservan argumentos originales; plan exige work-root explícito.
+- status/resume por operación o argumentos originales, validación del journal y
+  omisión de unidades terminadas. running/failed bloquean; no resume por mensaje.
+- Confirmación muestra destino, cuentas, alcance, checkpoint y hash real.
+- Capacidad por FS con tamaños TGZ expandidos, redondeo, crecimiento Zimbra,
+  índices/DB, staging y pico temporal de precheck/restore. Margen mínimo 30%.
+- Descifrado por pipe para medir GPG, sin copia de medición en disco; fallos bloquean.
+- Prechecks actualizados y capacidad revalidada antes de importar y entre buzones;
+  bloqueo global por cuenta, por operación y protección de evidencia existente.
+- stdout JSON, diagnósticos stderr; fallos/pendientes y verify fallido devuelven 2.
+- El asistente antiguo se reemplaza por delegación a CLI para evitar caminos sin gates.
+- Pruebas locales: consultar VALIDACION.md. Sin restore real, sin producción,
+  sin ampliación de matriz ni rollback automático de contenido.
+
+
+## 1.7.1-rc1 — 2026-10-30 — Cuentas OK en conjuntos parciales
+
+- Conserva 1.7.0-rc1, su entrega y la composición del bundle.
+- Modo explícito --recover-ok-accounts en inspect/plan, solo formatos 2.5.x.
+- Valida metadatos globales y conteos, excluye estados no OK y verifica todos los
+  artefactos declarados OK. RUN_STATE running, corrupción OK/global y estados
+  contradictorios bloquean. El modo estricto original sigue predeterminado.
+- Planifica únicamente las cuentas recuperables del selector; excluidas con causa
+  y no seleccionadas constan en plan, status y reconcile. Inspect declara cobertura.
+- Huella de estados/markers y RUN_STATE ligada al plan; cambios bloquean reanudación.
+- Capacidad solo para incluidas; precheck/restore/resume conservan la misma política.
+- No altera archivos del backup ni ofrece repetir importaciones inciertas.
+- Guías, diseño, pruebas y validación autocontenidas; ver VALIDACION.md.
+
+## 1.7.3-rc1 - 2026-11-10 - Visibilidad y documentación
+
+- Progreso stderr y registro JSONL exclusivo por corrida en todas las fases.
+- Bytes SHA-256, actividad periódica, contadores de cuentas/unidades y resultados.
+- Conserva resume por unidad, gates, journal y schemas existentes.
+- Guía completa con y sin --operation; progreso y diseño propios de esta versión.
+- Pruebas Windows y limitaciones descritas en VALIDACION-1.7.2.md.
+- No instala en servidor ni certifica compatibilidad operativa o producción.
+
+## v1.7.3-rc1 - 2026-11-11
+
+- Consola y JSONL descriptivos por fase/unidad; tiempos y aviso sin avance observable.
+- Contadores de importación y verificación separados; sin porcentaje de mensajes inventado.
+- README explica fases y guía incluye flujos completos por dominio, cuenta y lista.
+- Sin despliegue ni validación real de Zimbra; ver VALIDACION-1.7.3.md.
+
+
+## v1.7.4-rc1 — Recuperación explícita de ejecuciones 1.7.2
+
+- Conserva progreso descriptivo de 1.7.3 y historial acumulado.
+- Acepta planes y prechecks clásicos 1.7.2-rc1 con hashes originales.
+- fix: dry-run por defecto, validación estricta TGZ, selección de una unidad,
+  locks, copia privada y evento pending encadenado; confirma inactividad externa.
+- resume --defer-uncertain y --account sin reescribir el plan ni copiar journals.
+- reconcile conserva running y la ejecución no declara completo lo diferido.
+- No cambia composición rc6, versiones previas, timeout ni restricción lab.
+- Validación simulada documentada en VALIDACION-1.7.4.md. Sin prueba Zimbra real
+  ni certificación de idempotencia REST. Linux real pendiente.
+
+## Revisión documental 2026-11-12 — v1.7.4-rc1 sin cambios de motor
+
+- Reescribe README con objetivos, fases, efectos, errores y recomendaciones de recuperación.
+- Actualiza GUIA-DE-USO con flujo explícito por fases, configuración por operación,
+  ejemplos Bash copiables, full/N días, selección, GO manual, verify/reconcile y auxiliares.
+- Añade examples/fases, diseño y validación documental. Configuración local revisada,
+  permisos privados y controles previos de ruta/versión; no se usa un wrapper Python.
+- Mantiene restricción lab, matriz, código del motor, composición y paquetes existentes.
+- Añade al AGENTS.md raíz el estándar documental para futuras versiones y bundles.
+- Alcance de comprobaciones y límites registrados en VALIDACION-DOCUMENTACION.md.

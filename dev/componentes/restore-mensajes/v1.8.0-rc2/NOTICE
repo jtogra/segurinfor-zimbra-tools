@@ -1,0 +1,7 @@
+Restore-mensajes 1.7.4-rc1 — componente independiente del proyecto Zimbra OSE.
+Fuentes del componente: MPL-2.0. Base: restore-mensajes 1.6.1 conservada.
+Creador y responsable técnico: Javier Togra, Segurinfor CA, Ecuador.
+Contacto: jtogra@segurinfor.net.
+No incluye binarios, bibliotecas ni fuentes de Zimbra.
+Zimbra es marca de sus titulares; no se declara afiliación ni certificación.
+Las licencias del servidor y utilidades del sistema conservan su alcance.

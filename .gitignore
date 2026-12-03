@@ -1,0 +1,10 @@
+/deploy/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.key
+*.pem
+*.tgz
+*.gpg
+*.zip

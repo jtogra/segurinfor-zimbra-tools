@@ -1,0 +1,27 @@
+# Plantilla ficticia: copiar, revisar y proteger root:root 0600.
+# No contiene secretos. Este archivo es código Bash: nunca cargar uno no confiable.
+CLI="/opt/backup_tools/componentes/restore-mensajes/v1.8.0-rc2/zimbra_mailbox_restore.py"
+MATRIX="/opt/backup_tools/componentes/restore-mensajes/v1.8.0-rc2/config/restore/mailbox-compatibility-v1.json"
+BACKUP_DIR="/mnt/respaldos/BK-EJEMPLO-001"
+BACKUP_ID="${BACKUP_DIR##*/}"
+RESTORE_ID="DEMO-8DIAS-001"
+RUN_DIR="/opt/backup_tools/operaciones/restore/$RESTORE_ID"
+REPORT_DIR="$RUN_DIR/informes"
+WORK_ROOT="$RUN_DIR/trabajo"
+PLAN="$REPORT_DIR/plan.json"
+PRECHECK="$REPORT_DIR/precheck.json"
+JOURNAL="$WORK_ROOT/mensajes.jsonl"
+# Elegir solo uno: domain, account, accounts-file, account-map-file.
+SELECTOR="domain"
+SELECTION="example.test"
+MESSAGE_SCOPE="last-n-days"
+DAYS=8
+MAX_CHANGES=295
+ENVIRONMENT="lab"
+# 1 solo tras aceptar estas excepciones en un laboratorio autorizado.
+ACCEPT_UNSIGNED_LAB=0
+EXPERIMENTAL_MIGRATION_LAB=0
+# Completar antes de precheck con referencias reales, sin secretos ni PII.
+CHECKPOINT_ID=""
+APPROVER=""
+WINDOW_ID=""

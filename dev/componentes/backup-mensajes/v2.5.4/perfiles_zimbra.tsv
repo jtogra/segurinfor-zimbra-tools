@@ -1,0 +1,18 @@
+# Perfiles heredados por backup_mensajes_zimbra.sh 2.5.1-rc1.
+# Columnas separadas por TAB. Las líneas que empiezan con # se ignoran.
+#
+# perfil:      ID que se guarda en RUN_CONFIG.tsv (source_profile) y que usa el
+#              restaurador. No cambiar el ID de un perfil existente.
+# coincidencia: exact = la salida de "zmcontrol -v" debe contener esa línea
+#              completa; regex = expresión regular extendida de Bash.
+# version:     línea exacta o expresión regular según "coincidencia".
+# os_id/os_version: valores de /etc/os-release; * acepta cualquiera.
+# gate:        none, o la opción que debe indicar el operador para usarlo.
+# estado:      verificado | no-verificado (export y restore de laboratorio).
+# aviso:       texto que se registra en el log al usar el perfil.
+perfil	coincidencia	version	os_id	os_version	gate	estado	aviso
+zimbra-8.8.15-p45	exact	Release 8.8.15.GA.4179.UBUNTU20.64 UBUNTU20_64 FOSS edition, Patch 8.8.15_P45.	ubuntu	20.04	none	no-verificado	P45 no contiene correcciones de seguridad posteriores de P46/P47; perfil heredado pendiente de validación operacional.
+zimbra-8.8.15-p46	exact	Release 8.8.15.GA.4179.UBUNTU20.64 UBUNTU20_64 FOSS edition, Patch 8.8.15_P46.	ubuntu	20.04	none	no-verificado	P46 no contiene todas las correcciones posteriores de P47; perfil heredado.
+zimbra-8.8.15-p47	exact	Release 8.8.15.GA.4179.UBUNTU20.64 UBUNTU20_64 FOSS edition, Patch 8.8.15_P47.	ubuntu	20.04	none	no-verificado	P47 es el último patch 8.8.15, pero la rama está fuera de soporte; planifique migración.
+zimbra-8.8.15-ga3869-ubuntu18-p45	exact	Release 8.8.15.GA.3869.UBUNTU18.64 UBUNTU18_64 FOSS edition, Patch 8.8.15_P45.	ubuntu	18.04	--accept-unverified-ubuntu18	no-verificado	GA3869/P45 sobre Ubuntu 18.04 es una plataforma heredada no verificada; pruebe exportación y restauración antes de migrar.
+zimbra-10.1-foss	regex	Release[[:space:]]10\.1\.[0-9]+.*FOSS[[:space:]]edition	ubuntu	*	--accept-unverified-zimbra10	no-verificado	Zimbra 10.1 FOSS detectado; valide exportación y restauración de una cuenta ficticia antes de producción.

@@ -1,0 +1,9 @@
+Segurinfor Zimbra Tools Bundle 1.2.0-rc1
+Creador y responsable técnico: Javier Togra — jtogra@segurinfor.net
+Empresa: Segurinfor CA — Ecuador
+Fuentes nuevas del bundle: MPL-2.0. Consulte LICENSE.
+Herramientas independientes que invocan comandos y APIs de una instalación Zimbra autorizada.
+No se incluyen binarios, bibliotecas Java, logos, instaladores ni código fuente de Zimbra.
+Zimbra es una marca de sus respectivos titulares; no se declara afiliación, patrocinio o certificación oficial.
+La licencia del bundle no sustituye las licencias del servidor, intérpretes ni utilidades del sistema.
+Consulte las licencias y avisos incluidos en los componentes. La redistribución respeta el alcance indicado por sus fuentes.

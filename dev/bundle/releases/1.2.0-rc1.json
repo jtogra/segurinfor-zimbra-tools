@@ -1,0 +1,85 @@
+{
+  "bundle": "1.2.0-rc1",
+  "state": "candidate-not-production",
+  "integration": "bundle/releases/1.2.0-rc1/integration",
+  "overlays": "bundle/releases/1.2.0-rc1/overlays",
+  "components": {
+    "backup-cuentas": {
+      "version": "3.2.0",
+      "source": "componentes/backup-cuentas/v3.2.0",
+      "engine": "BackupCuentasZimbra-v3.bash",
+      "kind": "bash",
+      "minimum_python": [
+        3,
+        8
+      ],
+      "user": "zimbra",
+      "validation": "laboratory-pending"
+    },
+    "backup-buzones": {
+      "version": "2.5.4",
+      "source": "componentes/backup-mensajes/v2.5.4",
+      "engine": "backup_mensajes_zimbra.sh",
+      "kind": "bash",
+      "minimum_python": [
+        3,
+        8
+      ],
+      "user": "zimbra",
+      "validation": "laboratory-pending"
+    },
+    "restore-cuentas": {
+      "version": "2.0.10",
+      "source": "componentes/restore-cuentas/v2.0.10",
+      "engine": "restaurar_cuentas.py",
+      "kind": "python",
+      "minimum_python": [
+        3,
+        10
+      ],
+      "user": "root",
+      "validation": "laboratory-pending"
+    },
+    "restore-configuracion": {
+      "version": "1.0.13",
+      "source": "componentes/restore-cuentas/v1.0.13",
+      "engine": "restaurar_configuracion_cuentas_zimbra10.py",
+      "kind": "python",
+      "minimum_python": [
+        3,
+        10
+      ],
+      "user": "root",
+      "validation": "not-tested",
+      "validation_label": "NO PROBADA"
+    },
+    "restore-buzones": {
+      "version": "1.8.0-rc2",
+      "source": "componentes/restore-mensajes/v1.8.0-rc2",
+      "engine": "zimbra_mailbox_restore.py",
+      "kind": "python",
+      "minimum_python": [
+        3,
+        10
+      ],
+      "user": "root",
+      "validation": "laboratory-pending"
+    }
+  },
+  "administration": {
+    "szt-permisos": "2.1.0",
+    "directory_policy": "2.1.0"
+  },
+  "operational_validation": "laboratory-pending",
+  "source_python38": "Ubuntu-3.8-operational-pending",
+  "target_python310": "Ubuntu-3.10-operational-pending",
+  "target_python312": "local-component-simulation-passed",
+  "central_guides": true,
+  "verify_component_catalogs": true,
+  "known_limitations": [
+    "Instalación y restauración real en Ubuntu/Zimbra pendientes por combinación exacta.",
+    "Restore de buzones admite escritura solo en laboratorio; conserva la política skip.",
+    "Restore de configuración 1.0.13 sigue en estado NO PROBADA.",
+    "Mantener respaldos, trabajo, catálogos y journals de operaciones anteriores con su propio release."
+  ]
+}

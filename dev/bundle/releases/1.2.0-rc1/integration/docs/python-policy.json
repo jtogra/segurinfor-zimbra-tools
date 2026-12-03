@@ -1,0 +1,66 @@
+{
+  "schema": "zimbra-bundle-python-policy-v1",
+  "bundle": "1.2.0-rc1",
+  "status": "integrated-candidate",
+  "entries": {
+    "backup-cuentas": {
+      "minimum": [
+        3,
+        8
+      ],
+      "required_test_series": [
+        "3.8"
+      ],
+      "role": "source"
+    },
+    "backup-buzones": {
+      "minimum": [
+        3,
+        8
+      ],
+      "required_test_series": [
+        "3.8"
+      ],
+      "role": "source"
+    },
+    "restore-cuentas": {
+      "minimum": [
+        3,
+        10
+      ],
+      "required_test_series": [
+        "3.10",
+        "3.12"
+      ],
+      "role": "target"
+    },
+    "restore-buzones": {
+      "minimum": [
+        3,
+        10
+      ],
+      "required_test_series": [
+        "3.10",
+        "3.12"
+      ],
+      "role": "target"
+    },
+    "restore-configuracion": {
+      "minimum": [
+        3,
+        10
+      ],
+      "required_test_series": [
+        "3.10",
+        "3.12"
+      ],
+      "role": "target",
+      "operational_validation": "not-tested"
+    }
+  },
+  "update_source_system_python": false,
+  "real_python38_validation": "CPython-3.8.10-Windows-passed; Ubuntu3.8-pending",
+  "real_python310_validation": "CPython-3.10.11-Windows-passed; Ubuntu3.10-pending",
+  "posix_interpreter_validated": "Ubuntu24.04-Python3.12.3-ensayo-local",
+  "lab_zimbra_operational": "pending"
+}

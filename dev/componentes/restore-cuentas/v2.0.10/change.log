@@ -1,0 +1,277 @@
+# Historial acumulado - 2.0.10
+
+2026-11-11 UTC: reconoce en la primera línea el aviso JVM perf,memops de archivo
+hsperfdata_zimbra bloqueado con errno 11. Coincidencia completa y acotada, sin
+modificar respaldo ni checksums. Conserva rechazo de texto desconocido y admite
+resume de 2.0.9. Validación local con fixtures; integración real pendiente.
+
+# Historial acumulado - 2.0.9
+
+2026-10-29: resultado_operativo completa/completa_con_novedades/incompleta;
+recorrido terminado con incidencias no equivale a detención. No cambia estados
+individuales, contención ni umbral de errores. Mantiene exit2 para novedades y
+para detenciones operativas; manifiesto distingue el cierre. Verify independiente.
+Nuevo consolidado CSV/Markdown y tabla final: ID, email autorizado, creación,
+estado registrado, credencial origen verificada/ausente/omitida/pendiente y notas.
+Inventario validado suministra emails sin guardar hashes ni leer secretos para
+reportar. Logs/pantalla de cuenta muestran email por autorización del operador.
+Reportes privados, escape CSV/Markdown, sin respuestas crudas ni contenido personal.
+Report histórico no inventa cierre; resume compatible2.0.2..9 conserva job/plan/UUID.
+Guía completa duplicada, diseño e historial; LF/UTF8 sin BOM. Pruebas locales con
+Zimbra simulado:134 pruebas correctas; sin servidor real. Versiones y paquetes anteriores intactos.
+
+# Historial acumulado - 2.0.8
+
+2026-10-29: visibilidad de fases y contadores después de la última cuenta.
+Contexto operativo por ID interno, tipo, fase y avance en JSONL; operation_id local
+correlaciona comandos y procesos. Avisos de espera cada15s durante consultas o
+escrituras lentas, sin consultas extra ni ampliar timeout. Observador termina al
+salir de la operación; fallos del log no se ignoran. Registra timeout/interrupción
+en proceso_fin. Consola vaciada por línea y resultado final explícito.
+Mantiene controles, política, journal y resume eficiente; compatibilidad2.0.2..8.
+Guía completa duplicada, diseño, contrato e historial incluidos en paquete LF.
+125 pruebas correctas con servidor simulado y heartbeat local; integración Zimbra real pendiente.
+
+# Historial acumulado - 2.0.7
+
+2026-10-29 (Ecuador): resume eficiente por evidencias privadas del journal. Omite
+cuentas complete coherentes sin consultas/escrituras; encola ready sin repetir
+componentes; parciales ejecutan solo etapas pendientes tras UUID/COS/estado. Antes
+de finalizar se comprueba propiedad/contención, y antes de activar el hash vigente.
+No omite integridad, plan/job originales, bloqueo ni preflight. Verify siempre
+exhaustivo: resume no detecta toda deriva externa de etapas ya registradas.
+Identidades con dirección válida fuera de principal/alias se difieren, incluso en
+el mismo dominio; no concede sendAs ni crea alias. Importa otras identidades válidas
+y continúa otras cuentas sin consumir umbral de errores. Cuenta identity_pending
+contenida, etapa identities/final sin completar; credencial ausente conserva prioridad
+credential_pending y ambos reportes. Plan deferred, identidades-pendientes.csv sin
+PII, retorno global2. Direcciones inválidas/conflictos/fallos mantienen errores.
+Resume2.0.2..2.0.7 conserva plan, UUID, configuración y mapas; no recrea objetos.
+117 pruebas locales Ubuntu WSL con fixtures y transporte simulado; compilación,
+gramática3.8, UTF8/LF sin BOM, guías completas idénticas, CRC y hashes verificados.
+Sin conexión al laboratorio Zimbra; integración y medición real quedan pendientes.
+Versiones anteriores intactas. No modifica composición del bundle ni launcher.
+
+# Historial acumulado - 2.0.6
+
+2026-10-29 (Ecuador): diferencia userPassword ausente/vacio en objeto sensible
+integro/privado de formato de hash invalido. HASH_ORIGEN_AUSENTE deja cuenta en
+credential_pending, sin etapa hash/final hecha ni credencial original recuperada.
+Continua componentes/otras cuentas sin consumir stop-after-errors. Plan deferred,
+reporte credenciales-pendientes.csv y resultado global2 mientras persista pendiente.
+Active/locked/lockout sin hash quedan locked; closed/pending/maintenance conservan
+restricciones. Validar contencion registrada y UUID antes de actuar; no sobrescribe
+activaciones externas. Otras cuentas con hash verificado pueden finalizar segun
+source una vez resueltas las listas. No crea clave conocida ni activa temporal.
+Ficheros ausentes/corruptos, valores duplicados, LDIF opaco, formato invalido y
+fallos operativos mantienen errores/limites previos. Hash marcado completo sin
+origen se rechaza. No editar backup/journal ni afirmar recuperacion inexistente.
+Compatible resume2.0.2..2.0.6 con controles originales. Fuente/paquetes previos
+conservados. Optimizacion de resume expresamente pospuesta hasta acabar pruebas.
+102 pruebas correctas en Ubuntu WSL con simulacion Zimbra; Windows99 de una fase
+previa:98 correctas y1 omitida POSIX. Compilacion, gramatica3.8, LF/sinBOM y paquete
+verificados. Guias completas duplicadas e historial acumulado incluidos.
+Servidor Zimbra real pendiente; no se infiere autenticacion externa/cuenta tecnica.
+
+# Historial acumulado - 2.0.5
+
+2026-10-29 (Ecuador): reconoce ZmIdentity.SIG_ID_NONE, UUID reservado
+11111111-1111-1111-1111-111111111111, exclusivamente en preferencias de firma de
+cuenta e identidad. Conserva sin firma para nuevos mensajes/respuestas/reenvios
+sin fabricar mapa ni objeto, y traduce referencias reales como antes. Marcador
+como ID de objeto de firma en origen/destino rechazado; IDs huerfanos siguen siendo
+error. Firma y UUID ya persistidos se reutilizan en resume, sin duplicacion.
+Fixture usa UUID ordinario para firma real en vez del reservado; sin datos reales.
+Resume compatible2.0.2/2.0.3/2.0.4/2.0.5, manteniendo job/plan/respaldo/destino/UUID.
+Nueve regresiones nuevas. Suite90 correcta en Ubuntu WSL en temporal privado con
+Zimbra simulado; Windows89 previas al ultimo caso:88 correctas y1 omitida POSIX.
+Gramatica3.8, compilacion, privacidad, LF/sinBOM y paquete verificados. Documentacion
+completa duplicada e historial conservados. Integracion servidor Zimbra pendiente.
+No modificar backup, journal o cuentas manualmente para forzar correspondencias.
+Bundle y releases anteriores intactos.
+
+# Historial acumulado - 2.0.4
+
+2026-10-29 (Ecuador): contrasena temporal CSPRNG excluye localpart sin distinguir
+mayusculas, con hasta64 generaciones locales y fallo sin escribir si no puede.
+Consulta las reglas de usuario y bloqueo de claves comunes de COS sin cambiarlas.
+Clasifica INVALID_PASSWORD mediante frases conocidas hacia codigos fijos, sin
+almacenar respuesta ni secreto. Hasta3 intentos ca solo ante rechazo usuario/comun,
+comprobando ausencia entre ellos. No repetir ante cuenta presente/ambigua, timeout,
+consulta fallida, categorias/longitud/regex o causa desconocida. Sin claves fijas.
+Resume compatible con2.0.2/2.0.3/2.0.4, conserva configuracion, plan, respaldo,
+destino y propiedad UUID. No modifica journal para adoptar objetos ni reinicia
+corridas. Mantiene SSHA512, firmas, listas, estados y skip de versiones previas.
+81 pruebas locales: Windows80 correctas y1 omitida POSIX; Ubuntu WSL81 correctas,
+ninguna omitida, con fixture en temporal privado. Pruebas incluyen motivos/retry/
+privacidad, presupuestos y resume2.0.3. Gramatica3.8, compilacion y LF/sinBOM.
+Guia completa duplicada, diseno/contrato/conceptos/historial/procedencia incluidos.
+Integracion Zimbra real pendiente; no se infiere causa exacta del rechazo anterior.
+Bundle y artefactos previos sin cambios.
+
+# Historial acumulado - 2.0.3
+
+2026-10-28 (Ecuador): admite SSHA512 de userPassword sin convertirlo ni recalcular
+la credencial. Verifica base64 canonico, digest de 64 bytes y sal no vacia; conserva
+limites y esquemas anteriores. Lector origen y aplicador por pipe usan el mismo
+validador. Sin secretos en argv/log/journal ni cambios de permisos/COS/respaldo.
+Resume/verify/report aceptan manifiestos 2.0.2 y 2.0.3 exclusivamente con schema,
+job, respaldo, plan, seleccion, destino y propiedad UUID comprobados como antes.
+Conserva version de creacion y registra last_engine_version=2.0.3. No edicion manual
+de manifiestos ni nueva corrida para adoptar parciales; no admite 1.x/2.0.0/2.0.1.
+Ocho regresiones nuevas, incluidas reanudacion 2.0.2 tras fallo de hash sin repetir
+ca ni cambiar plan y rechazo de formatos/versiones/datos invalidos. 72 pruebas:
+71 correctas, 1 omitida POSIX. Compilacion, gramatica 3.8, LF/sin BOM y paquete
+verificados. Guia completa duplicada, contrato, diseno, conceptos y procedencia
+incluidos. Zimbra/Ubuntu real pendientes de prueba. Bundle sin cambios.
+
+# Historial acumulado - 2.0.2
+
+2026-10-29 UTC: interpreta la seccion members de zmprov gdl exclusivamente en
+listas de distribucion del backup y en respuestas gdl del destino. Atributos y
+pie separados, direcciones validadas, sin duplicacion, con contraste contra el
+archivo .members y zimbraMailForwardingAddress cuando aparece. Soporta consultas
+filtradas, CRLF, lista vacia y formato anterior sin pie. Rechaza discrepancias,
+segundos marcadores y colas desconocidas. Lector generico de cuentas/firmas/hashes
+sin relajar. No edita el respaldo, no omite listas y no cambia el opt-in de miembros
+fuera de seleccion. Mantiene locked/lockout, hashes, skip y controles de 2.0.1.
+Fixture V3 actualizado al formato observado, solo example.invalid. Ocho regresiones
+nuevas; 64 pruebas locales: 63 correctas y 1 omitida POSIX. Compilacion, gramatica3.8,
+CLI, documentacion completa duplicada, LF/sin BOM y paquete/checksums verificados.
+Ubuntu/Zimbra real pendientes. Resume exige misma version; bundle sin cambios.
+
+# Historial acumulado - 2.0.1
+
+2026-10-28: reconoce el estado valido lockout de account.attrs. Inspect deja de
+clasificarlo como ESTADO_ORIGEN_NO_RECONOCIDO. Preserva origin_state=lockout en
+journal/reportes y normaliza estado final a locked incluso con hashes/source,
+sin trasladar temporizadores ni contadores ni habilitar acceso automaticamente.
+El estado de origen se persiste antes de ca para conservarlo ante fallo de lectura
+posterior a creacion. Cuentas existentes siguen skip sin cambios. Estados no
+conocidos siguen rechazados. No modifica el respaldo ni COS ni datos del servidor.
+Resume exige version identica: no adopta corridas 2.0.0. Repetir inspect/plan con
+2.0.1. Guia completa duplicada y documentacion autocontenida incluidas.
+56 pruebas locales: 55 correctas y 1 omitida POSIX. Python 3.14/Windows, sintaxis,
+gramatica 3.8 y LF/sin BOM. Zimbra/Ubuntu real pendientes. Bundle sin cambios.
+
+# Historial acumulado - 2.0.0
+
+2026-10-28: nueva estrategia basica desatendida, sin input ni confirmacion escrita.
+Seleccion explicita por dominio, archivo de cuentas o IDs V3; inventario agregado
+por dominio. Lista cerrada de atributos basicos, cuota/hash opt-in. Creacion locked
+con secreto CSPRNG compatible con COS destino existente; sin modificar COS/global.
+Alias, firmas texto/HTML multilinea, mapa de IDs e identidades en etapas. Listas
+estaticas y membresias, con pendientes explicitos para derechos/dinamicas/anidadas.
+Filtros Sieve entrante/saliente opcionales. Objetos existentes omitidos sin cambios.
+Estados bloqueados de origen conservados; activacion source solo con hash verificado.
+Journal fsync por UUID y etapa; resume ligado a configuracion/destino/respaldo/plan.
+Verify sin mutar directorio/journal, report local y audit-cos solo lectura.
+Control de rutas, permisos, lock, espacio, limites y errores redactados. Secretos
+por relay pipe de 1.0.13, sin argv ni temporales. No se adoptan planes/journals 1.x.
+Guia completa duplicada README/GUIA, diseno, contrato, conceptos, ejemplo privado,
+matriz de validacion, procedencia, licencia e historial acumulado en cada entrega.
+53 pruebas locales: 52 correctas y 1 omitida POSIX. Gramatica 3.8, compilacion,
+CLI y paquete LF/sin BOM verificados. Ubuntu/Zimbra real pendientes de piloto.
+No modifica la composicion ni el launcher del bundle actual. Candidato de laboratorio.
+
+# Historial acumulado — 1.0.13
+
+2026-10-28: contraseña temporal según política COS destino, CSPRNG y mínimos de
+categorías garantizados; objetivo32 acotado a límites. MinAlpha/MinDigitsOrPuncs
+incluidos. Rechazo de regex personalizados e imposibles sin ejecutar ca.
+COS destino explícita desde creación, sin modificar dominios/COS/global.
+Nuevo test-password-policy sin creación ni exposición del secreto. Conserva relay,
+3 confirmaciones, journal y pruebas de transporte. Piloto1.0.2 incluido exige1.0.13.
+72 pruebas del motor:71 correctas,1 omitida POSIX. Zimbra real pendiente. LF/sin BOM.
+
+# Historial acumulado — 1.0.12
+
+2026-10-28: corrige Permission denied al reabrir /dev/stdin de pipe root: relay
+Python aislado como zimbra crea el pipe final. Sin shell, temporales ni secretos
+en argv. Límite 16 KiB y timeout interior; códigos seguros relay.*.
+Nuevo test-batch-input (solo gc default zimbraId). Piloto individual 1.0.1 incluido
+con guía: requiere motor1.0.12. Mantiene 3 confirmaciones, postcondición locked+ID,
+interpretación de errores y gates. 60 pruebas: 59 correctas, 1 omitida POSIX.
+Ubuntu/Zimbra 1.0.12 pendientes. Guías completas LF/sin BOM.
+
+# Historial acumulado — 1.0.11
+
+2026-10-28: creación/hash por batch -f /dev/stdin + exit, sin edición/historial.
+Detecta errores internos con retorno 0, códigos catalogados y fallos de sintaxis.
+Exige lectura locked+UUID antes de COS/atributos; no crea dependencias globales.
+Etapa/código seguros en eventos, consola y journal sin registrar respuestas crudas.
+Consultas solo consideran NO_SUCH_* esperado como ausencia. Conserva confirmación
+con tres intentos y guías completas. Sin reparar/eliminar cuentas automáticamente.
+55 pruebas: 54 correctas y 1 omitida POSIX. Ubuntu/Zimbra real pendiente. LF/sin BOM.
+
+# Historial acumulado — 1.0.10
+
+2026-10-28: conserva tres intentos de 1.0.9. Comparación semántica acotada:
+RESTAURAR + separadores horizontales permitidos + hash ASCII completo; retira solo
+envolturas de pegado pareadas. Diagnóstico categórico sin registrar entrada.
+Consultas/preflight usan DEVNULL, órdenes con input explícito conservan PIPE.
+Nuevo test-confirmation sin backup ni Zimbra. No se afirma causa exacta del caso
+reportado; pruebas terminal real pendientes. Guías autocontenidas actualizadas.
+Validación local: 45 pruebas, 44 correctas y 1 omitida POSIX. LF/sin BOM.
+
+# Historial acumulado — 1.0.9
+
+2026-10-28: hasta tres intentos de confirmación exacta dentro del mismo restore.
+Una aceptación basta; no se repiten las consultas entre intentos. Tercer fallo o
+EOF cancelan sin mutaciones Zimbra; Ctrl+C conserva tratamiento existente.
+Eventos de aceptación/rechazo/cancelación sin registrar entrada. Guía completa
+actualizada y duplicada. Sin modo desatendido ni --resume. LF/sin BOM.
+
+# Historial acumulado — 1.0.8
+
+2026-10-27: eventos JSONL por ejecución en /opt/backup_tools/logs/restore,
+--log-dir privado configurable, IDs y progreso N/total del plan de cuentas.
+Fases, consultas, duración/retorno/timeouts, errores por tipo/línea, fin e
+interrupción; eventos de journal sin razones ni nombres. No se registran secretos,
+atributos ni outputs de comandos. Archivo 0600/directorio 0700; creación exclusiva,
+límite 16 MiB y parada ante fallo de escritura. Sin purga automática.
+Mantiene firmas/filtros 1.0.7 y journal original. Candidato independiente con LF.
+Sin pruebas operativas en Zimbra; ver VALIDACION.md y DISENO.md.
+
+# Historial acumulado — 1.0.7
+
+2026-10-27: soporte de zimbraMailSieveScript multilínea junto con firmas de
+texto/HTML. Conserva comentarios, líneas vacías, comillas y espacios; reconoce
+el siguiente atributo sin incorporarlo al filtro. Límite 1 MiB por valor,
+NUL rechazado y errores fuera de campos permitidos conservados. Diagnóstico
+de tamaño generalizado a atributo multilínea. Opciones globales --version/--help/-h corregidas para no entrar al menú.
+Sin cambios de políticas ni argumentos de restauración.
+Candidato independiente: no sustituye rc3 ni cambia sus motores instalados.
+No incorpora filtros de selección por dominio/cuentas. No valida sintaxis ni
+compatibilidad de capacidades Sieve. Ver pruebas y límites en VALIDACION.md.
+
+# Historial acumulado — 1.0.6
+
+2026-10-26: lector de firmas de texto/HTML multilínea; conserva saltos,
+espacios y Telef:. Límite 1 MiB, rechazo de NUL y fronteras explícitas.
+Errores desconocidos fuera de firma siguen deteniendo el proceso.
+Candidato independiente; rc3 no cambia. Validación operativa pendiente.
+
+# Historial — 1.0.5
+
+Base: 1.0.4, conservada sin modificaciones.
+
+2026-10-26: compatibilidad de ejecución con Python 3.8. Las anotaciones se
+posponen mediante `from __future__ import annotations`, disponible desde 3.7;
+las llamadas operativas utilizan API de biblioteca estándar presente en 3.8.
+Se añade verificación explícita de versión mínima al motor. No cambian el
+formato V3, planes, política de colisiones ni flujo de restauración. El launcher
+del nuevo bundle permite 3.8 únicamente para restore-cuentas; los otros motores
+conservan su requisito previo. Validación real en Python 3.8/Zimbra pendiente.
+
+Validación 1.0.6: 8 pruebas nuevas y 5 de contrato previo correctas en Python 3.14/Windows; gramática 3.8 verificada. Zimbra/Ubuntu y 14 archivos reales pendientes.
+
+Validación 1.0.7: 19 pruebas nuevas/versionadas + 13 previas correctas; compilación y gramática 3.8 correctas. Windows/Python 3.14.3. Zimbra/Ubuntu/archivos reales pendientes.
+
+2026-10-27: corrección de empaquetado: archivos de texto normalizados a LF, sin BOM; sin cambios funcionales. Paquete -lf con checksums nuevos; sustituye la descarga previa con CRLF.
+
+Validacion local: 63 pruebas, 62 correctas y 1 omitida POSIX. Sintaxis/gramatica 3.8 y LF verificados; Ubuntu/Zimbra pendientes.
+
+2026-10-27: revisión documental completa: GUIA-DE-USO.md y README autocontenidos, plan/configuración/cuentas, decisión de hashes, checkpoint, restore, conciliación, límites de selección/reanudación y referencia de opciones. Sin cambios en el motor. Paquete documental nuevo, original conservado.
+
+Validacion: 37 pruebas ejecutadas, 36 correctas y 1 omitida POSIX. Gramatica Python 3.8 y LF verificados; Ubuntu/Zimbra/tmux pendientes.

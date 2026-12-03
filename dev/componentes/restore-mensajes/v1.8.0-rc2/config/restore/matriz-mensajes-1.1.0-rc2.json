@@ -1,0 +1,119 @@
+{
+  "schema_version": "1",
+  "release": "1.1.0-rc2",
+  "default_decision": "blocked",
+  "records": [
+    {
+      "id": "MIG-001",
+      "status": "experimental-lab-only",
+      "migration_mode": "cross-major-experimental",
+      "environment": "lab",
+      "operation_kind": "restore",
+      "source_profile_id": "zimbra-8.8.15-p46",
+      "source_version_regex": "8\\.8\\.15.*GA\\.4179.*UBUNTU20_64.*(?:Patch|P)\\s*8\\.8\\.15[_-]?P46(?![0-9])",
+      "target_version_regex": "^Release\\s+10\\.[0-9]+\\.[0-9]+(?:[._\\s]).*FOSS",
+      "target_os_id": "ubuntu",
+      "target_os_version_id": "24.04",
+      "target_architectures": [
+        "x86_64",
+        "amd64"
+      ],
+      "topology": "single-node",
+      "role": "mailbox",
+      "allowed_components": [
+        "messages"
+      ],
+      "collision_policy": "skip",
+      "notes": "Perfil experimental para laboratorio. Admite backups fuente 2.0.0 (TGZ REST directo, captura parcial seleccionable), 2.2.0-rc1/2.2.1-rc1 2.3/2.4 y 2.5.0–2.5.3-rc1 account-bundle-v1; conjuntos 2.5.x completos. La migración cruzada no ha sido validada integralmente. Requiere ensayo representativo, checkpoint recuperable y conciliación antes de considerar producción. Destino sin fijar patch/build: Ubuntu 24.04.x y Zimbra OSE 10.x; no equivale a ensayo operativo."
+    },
+    {
+      "id": "MIG-002",
+      "status": "experimental-lab-only",
+      "migration_mode": "cross-major-experimental",
+      "environment": "lab",
+      "operation_kind": "restore",
+      "source_profile_id": "zimbra-8.8.15-p45",
+      "source_version_regex": "8\\.8\\.15.*GA\\.4179.*UBUNTU20_64.*(?:Patch|P)\\s*8\\.8\\.15[_-]?P45(?![0-9])",
+      "target_version_regex": "^Release\\s+10\\.[0-9]+\\.[0-9]+(?:[._\\s]).*FOSS",
+      "target_os_id": "ubuntu",
+      "target_os_version_id": "24.04",
+      "target_architectures": [
+        "x86_64",
+        "amd64"
+      ],
+      "topology": "single-node",
+      "role": "mailbox",
+      "allowed_components": [
+        "messages"
+      ],
+      "collision_policy": "skip",
+      "notes": "Perfil experimental para laboratorio. Admite backups fuente 2.0.0 (TGZ REST directo, captura parcial seleccionable), 2.2.0-rc1/2.2.1-rc1 2.3/2.4 y 2.5.0–2.5.3-rc1 account-bundle-v1; conjuntos 2.5.x completos. La migración cruzada no ha sido validada integralmente. Requiere ensayo representativo, checkpoint recuperable y conciliación antes de considerar producción. Destino sin fijar patch/build: Ubuntu 24.04.x y Zimbra OSE 10.x; no equivale a ensayo operativo."
+    },
+    {
+      "id": "MIG-003",
+      "status": "experimental-lab-only",
+      "migration_mode": "cross-major-experimental",
+      "environment": "lab",
+      "operation_kind": "restore",
+      "source_profile_id": "zimbra-8.8.15-p47",
+      "source_version_regex": "8\\.8\\.15.*GA\\.4179.*UBUNTU20_64.*(?:Patch|P)\\s*8\\.8\\.15[_-]?P47(?![0-9])",
+      "target_version_regex": "^Release\\s+10\\.[0-9]+\\.[0-9]+(?:[._\\s]).*FOSS",
+      "target_os_id": "ubuntu",
+      "target_os_version_id": "24.04",
+      "target_architectures": [
+        "x86_64",
+        "amd64"
+      ],
+      "topology": "single-node",
+      "role": "mailbox",
+      "allowed_components": [
+        "messages"
+      ],
+      "collision_policy": "skip",
+      "notes": "Perfil experimental para laboratorio. Admite backups fuente 2.0.0 (TGZ REST directo, captura parcial seleccionable), 2.2.0-rc1/2.2.1-rc1 2.3/2.4 y 2.5.0–2.5.3-rc1 account-bundle-v1; conjuntos 2.5.x completos. La migración cruzada no ha sido validada integralmente. Requiere ensayo representativo, checkpoint recuperable y conciliación antes de considerar producción. Destino sin fijar patch/build: Ubuntu 24.04.x y Zimbra OSE 10.x; no equivale a ensayo operativo."
+    },
+    {
+      "id": "MIG-004",
+      "status": "experimental-lab-only",
+      "migration_mode": "cross-major-experimental",
+      "environment": "lab",
+      "operation_kind": "restore",
+      "source_profile_id": "zimbra-8.8.15-ga3869-ubuntu18-p45",
+      "source_version_regex": "8\\.8\\.15.*GA\\.3869.*UBUNTU18_64.*(?:Patch|P)\\s*8\\.8\\.15[_-]?P45(?![0-9])",
+      "target_version_regex": "^Release\\s+10\\.[0-9]+\\.[0-9]+(?:[._\\s]).*FOSS",
+      "target_os_id": "ubuntu",
+      "target_os_version_id": "24.04",
+      "target_architectures": [
+        "x86_64",
+        "amd64"
+      ],
+      "topology": "single-node",
+      "role": "mailbox",
+      "allowed_components": [
+        "messages"
+      ],
+      "collision_policy": "skip",
+      "notes": "Perfil experimental para laboratorio. Admite backups fuente 2.0.0 (TGZ REST directo, captura parcial seleccionable), 2.2.0-rc1/2.2.1-rc1 2.3/2.4 y 2.5.0–2.5.3-rc1 account-bundle-v1; conjuntos 2.5.x completos. La migración cruzada no ha sido validada integralmente. Requiere ensayo representativo, checkpoint recuperable y conciliación antes de considerar producción. Destino sin fijar patch/build: Ubuntu 24.04.x y Zimbra OSE 10.x; no equivale a ensayo operativo."
+    }
+  ],
+  "documented_non_admissible_records": [
+    {
+      "id": "MIG-BLOCK-001",
+      "status": "blocked",
+      "scope": "Cualquier build, patch, sistema operativo, edición, arquitectura, rol o topología distinto de MIG-001 a MIG-004",
+      "decision": "blocked"
+    },
+    {
+      "id": "MIG-BLOCK-002",
+      "status": "blocked",
+      "scope": "Producción hasta completar ensayo representativo y aprobación operativa",
+      "decision": "blocked"
+    },
+    {
+      "id": "MIG-BLOCK-003",
+      "status": "blocked",
+      "scope": "Contactos, calendarios, tareas, firmas, filtros y etiquetas",
+      "decision": "other-engine"
+    }
+  ]
+}
